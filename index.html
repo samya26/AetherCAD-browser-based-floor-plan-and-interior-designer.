@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherCAD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">AetherCAD <span>Floor Plan Studio</span></div>
+      <div class="toolbar">
+        <button id="newBtn">New</button>
+        <button id="saveBtn">Save</button>
+        <button id="undoBtn">Undo</button>
+        <button id="redoBtn">Redo</button>
+        <button id="copyBtn">Copy</button>
+        <button id="pasteBtn">Paste</button>
+        <button id="deleteBtn">Delete</button>
+        <button id="fitBtn">Fit</button>
+        <select id="templateSelect">
+          <option value="">Load template</option>
+          <option value="studio">Studio apartment</option>
+          <option value="2bhk">2BHK</option>
+          <option value="office">Office</option>
+          <option value="classroom">Classroom</option>
+        </select>
+        <select id="unitSelect">
+          <option value="ft">Feet</option>
+          <option value="m">Meters</option>
+          <option value="cm">Centimeters</option>
+        </select>
+        <button id="exportPngBtn">PNG</button>
+        <button id="exportSvgBtn">SVG</button>
+        <button id="exportJsonBtn">JSON</button>
+        <label class="file-btn">Import<input id="importInput" type="file" accept="application/json" /></label>
+      </div>
+    </header>
+
+    <aside class="leftbar">
+      <h3>Tools</h3>
+      <button class="tool active" data-tool="select">Select</button>
+      <button class="tool" data-tool="pan">Pan</button>
+      <button class="tool" data-tool="wall">Wall</button>
+      <button class="tool" data-tool="room">Room</button>
+      <button class="tool" data-tool="door">Door</button>
+      <button class="tool" data-tool="window">Window</button>
+      <button class="tool" data-tool="rect">Rectangle</button>
+      <button class="tool" data-tool="circle">Circle</button>
+      <button class="tool" data-tool="line">Line</button>
+      <button class="tool" data-tool="text">Text</button>
+      <button class="tool" data-tool="measure">Measure</button>
+
+      <h3>Furniture</h3>
+      <button class="furniture" data-furniture="Bed">Bed</button>
+      <button class="furniture" data-furniture="Wardrobe">Wardrobe</button>
+      <button class="furniture" data-furniture="Sofa">Sofa</button>
+      <button class="furniture" data-furniture="Dining Table">Dining Table</button>
+      <button class="furniture" data-furniture="Kitchen Counter">Kitchen Counter</button>
+      <button class="furniture" data-furniture="Sink">Sink</button>
+      <button class="furniture" data-furniture="Toilet">Toilet</button>
+      <button class="furniture" data-furniture="Desk">Desk</button>
+      <button class="furniture" data-furniture="Chair">Chair</button>
+      <button class="furniture" data-furniture="Plant">Plant</button>
+    </aside>
+
+    <main class="canvas-shell" id="canvasShell">
+      <canvas id="cadCanvas" width="1600" height="1000"></canvas>
+      <div class="zoom-box">
+        <button id="zoomOutBtn">−</button>
+        <input id="zoomRange" type="range" min="25" max="250" value="100" />
+        <button id="zoomInBtn">+</button>
+        <span id="zoomLabel">100%</span>
+      </div>
+      <div class="mini-map"><canvas id="miniMap" width="220" height="140"></canvas></div>
+    </main>
+
+    <aside class="rightbar">
+      <section>
+        <h3>Properties</h3>
+        <div id="noSelection">Select an object</div>
+        <form id="propertiesForm" class="hidden">
+          <label>Name<input id="propName" /></label>
+          <label>X<input id="propX" type="number" /></label>
+          <label>Y<input id="propY" type="number" /></label>
+          <label>Width<input id="propW" type="number" min="1" /></label>
+          <label>Height<input id="propH" type="number" min="1" /></label>
+          <label>Rotation<input id="propRotation" type="number" /></label>
+          <label>Fill<input id="propFill" type="color" /></label>
+          <label>Border<input id="propStroke" type="color" /></label>
+          <label>Opacity<input id="propOpacity" type="range" min="0.1" max="1" step="0.1" /></label>
+          <label>Layer<select id="propLayer"></select></label>
+          <label class="check"><input id="propLocked" type="checkbox" /> Locked</label>
+          <button type="button" id="duplicateBtn">Duplicate</button>
+          <button type="button" id="rotateBtn">Rotate 90°</button>
+        </form>
+      </section>
+
+      <section>
+        <div class="section-title"><h3>Layers</h3><button id="addLayerBtn">+</button></div>
+        <div id="layersList"></div>
+      </section>
+
+      <section>
+        <h3>Project statistics</h3>
+        <div id="stats"></div>
+      </section>
+    </aside>
+
+    <footer class="statusbar">
+      <span id="statusText">Ready</span>
+      <span id="coordText">X: 0, Y: 0</span>
+      <span><label><input id="snapToggle" type="checkbox" checked /> Snap</label></span>
+      <span id="projectName">Untitled Project</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
